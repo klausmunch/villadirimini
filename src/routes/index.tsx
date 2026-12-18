@@ -89,7 +89,8 @@ function Home() {
       : BANNER_PADRAO_SLIDES;
   return (
     <>
-      <section className="w-full">
+      {/* No celular o banner vai de ponta a ponta; no desktop segue a coluna dos blocos. */}
+      <section className="w-full md:mx-auto md:max-w-5xl md:px-4 md:pt-4">
         <BannerSlideshow slides={slides} interval={intervalo} />
       </section>
 
