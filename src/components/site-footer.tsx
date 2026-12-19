@@ -3,8 +3,8 @@ import { HOTEL } from "@/lib/hotel";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink px-5 pb-40 pt-6 text-paper md:pb-6">
-      <div className="mx-auto max-w-5xl">
+    <footer className="bg-ink px-5 pb-40 pt-6 text-paper md:px-0 md:pb-10 md:pt-10">
+      <div className="mx-auto max-w-5xl md:px-5">
         <div className="font-display text-3xl leading-none tracking-tight">VILLA DI RIMINI</div>
         <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/60">
           {HOTEL.bairro} · {HOTEL.cidade} · {HOTEL.uf}
@@ -25,11 +25,9 @@ export function SiteFooter() {
           <Link to="/admin" className="text-paper/50">
             Admin
           </Link>
-
         </div>
         <p className="mt-4 font-mono text-[10px] text-paper/50">
-          © 2026 {HOTEL.nome} · {HOTEL.endereco}, {HOTEL.bairro} —{" "}
-          {HOTEL.cidade}/{HOTEL.uf}
+          © 2026 {HOTEL.nome} · {HOTEL.endereco}, {HOTEL.bairro} — {HOTEL.cidade}/{HOTEL.uf}
         </p>
       </div>
     </footer>

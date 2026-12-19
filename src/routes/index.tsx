@@ -90,13 +90,13 @@ function Home() {
   return (
     <>
       {/* No celular o banner vai de ponta a ponta; no desktop segue a coluna dos blocos. */}
-      <section className="w-full md:mx-auto md:max-w-5xl md:px-4 md:pt-4">
+      <section className="w-full md:mx-auto md:max-w-5xl md:px-5 md:pt-8">
         <BannerSlideshow slides={slides} interval={intervalo} />
       </section>
 
-      <div className="mx-auto max-w-5xl pb-4">
-        <section className="px-0 pt-4 sm:px-4">
-          <div className="px-4 sm:px-1">
+      <div className="mx-auto max-w-5xl pb-4 md:px-5 md:pb-16">
+        <section className="px-0 pt-4 sm:px-4 md:px-0 md:pt-16">
+          <div className="px-4 sm:px-1 md:px-0">
             <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-surf">
               (a) · Acomodações
             </div>
@@ -105,7 +105,8 @@ function Home() {
             </h2>
           </div>
 
-          <div className="mt-5 space-y-3">
+          {/* Desktop: três cartões em grade, cada um dividido nas mesmas 5 linhas (subgrid). */}
+          <div className="mt-5 space-y-3 md:mt-8 md:space-y-6 lg:grid lg:grid-cols-3 lg:grid-rows-[auto_auto_auto_1fr_auto] lg:gap-x-6 lg:gap-y-0 lg:space-y-0">
             {quartos.map((a, i) => (
               <RoomCard
                 key={a.slug}
@@ -121,7 +122,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="px-0 pt-10 sm:px-4">
+        <section className="px-0 pt-10 sm:px-4 md:px-0 md:pt-16">
           <div className="px-4 sm:px-0">
             <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-surf">
               (b) · Lazer &amp; café
@@ -131,8 +132,8 @@ function Home() {
             </h2>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <div className="space-y-3">
+          <div className="mt-4 grid grid-cols-2 gap-3 md:mt-8 md:gap-6 lg:grid-cols-[3fr_2fr]">
+            <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
               <img
                 src={piscina}
                 alt="Piscina do hotel com vista para o mar"
@@ -155,7 +156,7 @@ function Home() {
                 )
               )}
             </div>
-            <div className="space-y-3 pt-1">
+            <div className="space-y-3 pt-1 md:space-y-4 lg:pt-0">
               <Link to="/lazer" className="block bg-paper-2 p-4 sm:rounded-[12px]">
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-2">
                   Piscina &amp; bar
@@ -187,17 +188,20 @@ function Home() {
           </div>
         </section>
 
-        <section className="px-0 pt-10 sm:px-4">
-          <div className="px-4 sm:px-1">
+        <section className="px-0 pt-10 sm:px-4 md:px-0 md:pt-16">
+          <div className="px-4 sm:px-1 md:px-0">
             <div className="animate-rise font-mono text-[10px] uppercase tracking-[0.25em] text-surf">
               (c) · Localização
             </div>
           </div>
-          <div className="mt-3 overflow-hidden outline-1 -outline-offset-1 outline-black/5 sm:rounded-[14px]">
+          <div
+            className="mt-3 overflow-hidden outline-1 -outline-offset-1 outline-black/5 sm:rounded-[14px] md:mt-6"
+            data-sem-flutuante
+          >
             <iframe
               title="Localização do Hotel Villa di Rimini no mapa"
               src="https://www.google.com/maps?q=Av.+Leovigildo+Dias+Vieira,+1140+-+Itagu%C3%A1,+Ubatuba+-+SP&z=16&output=embed"
-              className="h-64 w-full border-0"
+              className="h-64 w-full border-0 md:h-80"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
@@ -216,19 +220,19 @@ function Home() {
               </a>
             </div>
           </div>
-          <p className="mt-3 max-w-[46ch] px-4 text-pretty text-sm leading-relaxed text-ink-2 sm:px-1">
+          <p className="mt-3 max-w-[46ch] px-4 text-pretty text-sm leading-relaxed text-ink-2 sm:px-1 md:mt-4 md:px-0">
             O Projeto Tamar e o Aquário ficam a 5 minutos; as praias Vermelha e Grande, a 10 minutos
             de carro.
           </p>
           <Link
             to="/o-hotel"
-            className="mt-3 inline-block px-4 font-mono text-[11px] uppercase tracking-[0.15em] text-surf sm:px-1"
+            className="mt-3 inline-block px-4 font-mono text-[11px] uppercase tracking-[0.15em] text-surf sm:px-1 md:px-0"
           >
             Conhecer o hotel →
           </Link>
         </section>
 
-        <section className="mt-5 px-0 sm:px-4">
+        <section className="mt-5 px-0 sm:px-4 md:mt-0 md:px-0 md:pt-16">
           <div className="relative overflow-hidden outline-1 -outline-offset-1 outline-black/5 sm:rounded-[16px]">
             <HeroSlideshow
               slides={[
@@ -251,7 +255,7 @@ function Home() {
             <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-ink/10 to-transparent" />
           </div>
 
-          <div className="px-4 pt-4 sm:px-0">
+          <div className="px-4 pt-4 sm:px-0 md:pt-0">
             <p className="mt-4 max-w-[40ch] animate-rise text-pretty text-sm leading-relaxed text-ink-2 [animation-delay:160ms]">
               De frente para a Praia do Itaguá. &nbsp;Recepção 24h, piscina, café da manhã buffet e
               opções com varanda aberta para o mar.
@@ -259,11 +263,11 @@ function Home() {
           </div>
         </section>
 
-        <section className="mt-5 px-0 sm:px-4">
+        <section className="mt-5 px-0 sm:px-4 md:mt-0 md:px-0 md:pt-16">
           <ReservationForm />
         </section>
 
-        <section className="px-0 pb-4 pt-10 sm:px-4">
+        <section className="px-0 pb-4 pt-10 sm:px-4 md:px-0 md:pb-0 md:pt-16">
           <div className="px-4 sm:px-0">
             <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-surf">
               (d) · Contato
@@ -273,11 +277,14 @@ function Home() {
             </h2>
           </div>
 
-          <div className="mt-4 overflow-hidden bg-paper-2 outline-1 -outline-offset-1 outline-black/5 sm:rounded-[14px]">
-            <a href={HOTEL.mapa} target="_blank" rel="noreferrer">
-              <FotoContato />
+          <div
+            className="mt-4 overflow-hidden bg-paper-2 outline-1 -outline-offset-1 outline-black/5 sm:rounded-[14px] md:mt-8 md:grid md:grid-cols-2"
+            data-sem-flutuante
+          >
+            <a href={HOTEL.mapa} target="_blank" rel="noreferrer" className="block">
+              <FotoContato className="md:h-full md:min-h-72" />
             </a>
-            <div className="p-4">
+            <div className="p-4 md:flex md:flex-col md:justify-center md:p-8">
               <div className="text-sm leading-snug text-ink">
                 {HOTEL.endereco}
                 <br />

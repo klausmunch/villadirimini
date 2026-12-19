@@ -1,4 +1,5 @@
 import { CalendarCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { HOTEL, MOTOR_RESERVAS } from "@/lib/hotel";
 
 /** Logo do WhatsApp (marca), em SVG para não depender de arquivo. */
@@ -11,12 +12,66 @@ function IconeWhatsapp({ className }: { className?: string }) {
 }
 
 /**
+ * Some quando a área dos botões encosta em algo marcado com data-sem-flutuante
+ * (fotos dos quartos e suas setas, mapa, bloco de contato), para nunca cobrir esse conteúdo.
+ */
+function useSaiDaFrente() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [escondido, setEscondido] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let quadro = 0;
+    const confere = () => {
+      quadro = 0;
+      if (getComputedStyle(el).display === "none") return;
+      const b = el.getBoundingClientRect();
+      const folga = 8;
+      const cobre = Array.from(document.querySelectorAll("[data-sem-flutuante]")).some((alvo) => {
+        const r = alvo.getBoundingClientRect();
+        return (
+          r.width > 0 &&
+          r.left < b.right + folga &&
+          r.right > b.left - folga &&
+          r.top < b.bottom + folga &&
+          r.bottom > b.top - folga
+        );
+      });
+      setEscondido(cobre);
+    };
+    const agenda = () => {
+      if (!quadro) quadro = requestAnimationFrame(confere);
+    };
+    confere();
+    addEventListener("scroll", agenda, { passive: true });
+    addEventListener("resize", agenda);
+    const observador = new MutationObserver(agenda);
+    observador.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      removeEventListener("scroll", agenda);
+      removeEventListener("resize", agenda);
+      observador.disconnect();
+      if (quadro) cancelAnimationFrame(quadro);
+    };
+  }, []);
+  return { ref, escondido };
+}
+
+/**
  * Botões fixos no canto direito, só no celular: WhatsApp do hotel e reservar
  * (motor do H System). No computador o topo já tem o botão "Reservar".
  */
 export function BotoesFlutuantes() {
+  const { ref, escondido } = useSaiDaFrente();
   return (
-    <div className="fixed bottom-5 right-4 z-[80] flex flex-col items-end gap-3 pb-[env(safe-area-inset-bottom)] md:hidden">
+    <div
+      ref={ref}
+      inert={escondido}
+      aria-hidden={escondido || undefined}
+      className={`fixed bottom-5 right-4 z-[80] flex flex-col items-end gap-3 pb-[env(safe-area-inset-bottom)] transition-[opacity,translate] duration-200 md:hidden ${
+        escondido ? "pointer-events-none translate-y-3 opacity-0" : "opacity-100"
+      }`}
+    >
       <a
         href={HOTEL.whatsapp}
         target="_blank"

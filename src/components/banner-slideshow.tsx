@@ -24,7 +24,7 @@ export function BannerSlideshow({ slides, interval = 5000 }: BannerSlideshowProp
 
   if (slides.length === 0) {
     // Fotos ainda carregando: reserva o espaço sem mostrar imagem provisória.
-    return <div className="aspect-[16/9] w-full bg-black/5" aria-hidden="true" />;
+    return <div className="aspect-[1600/585] w-full bg-black/5" aria-hidden="true" />;
   }
 
   if (!mounted) {
@@ -32,20 +32,21 @@ export function BannerSlideshow({ slides, interval = 5000 }: BannerSlideshowProp
       <img
         src={slides[0]?.src}
         alt={slides[0]?.alt}
-        className="w-full object-contain"
+        className="aspect-[1600/585] w-full object-cover"
       />
     );
   }
 
   return (
-    <div className="relative w-full">
+    // Altura fixa (proporção dos banners, 1600×585): a seção seguinte não pula quando o slide troca.
+    <div className="relative aspect-[1600/585] w-full overflow-hidden">
       {slides.map((slide, index) => (
         <img
           key={slide.src}
           src={slide.src}
           alt={slide.alt}
-          className={`w-full object-contain transition-opacity duration-1000 ease-in-out ${
-            index === current ? "relative opacity-100" : "absolute inset-0 opacity-0"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+            index === current ? "opacity-100" : "opacity-0"
           }`}
         />
       ))}
