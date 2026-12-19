@@ -1,4 +1,5 @@
 import { CalendarCheck } from "lucide-react";
+import { useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { HOTEL, MOTOR_RESERVAS } from "@/lib/hotel";
 
@@ -62,6 +63,14 @@ function useSaiDaFrente() {
  * (motor do H System). No computador o topo já tem o botão "Reservar".
  */
 export function BotoesFlutuantes() {
+  // No painel e no login não fazem sentido (e cobririam os botões do painel).
+  // Componente separado: ao voltar para o site, ele monta de novo e reativa o "sair da frente".
+  const { pathname } = useLocation();
+  if (/^\/(admin|auth)/.test(pathname)) return null;
+  return <Botoes />;
+}
+
+function Botoes() {
   const { ref, escondido } = useSaiDaFrente();
   return (
     <div

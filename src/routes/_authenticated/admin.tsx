@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { ImagePlus } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -506,17 +507,21 @@ function GaleriaFotos({
       {estado && <p className="mt-2 text-sm text-ink-2">{estado}</p>}
 
       {vagas > 0 ? (
-        <input
-          type="file"
-          accept="image/*"
-          multiple={vagas > 1}
-          onChange={(e) => {
-            const lista = Array.from(e.target.files ?? []);
-            e.target.value = "";
-            if (lista.length) void adicionar(lista);
-          }}
-          className="mt-4 block w-full text-xs text-ink-2"
-        />
+        <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-paper shadow-sm transition hover:bg-ink/90 active:scale-[0.98] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-surf">
+          <ImagePlus className="h-4 w-4" aria-hidden="true" />
+          {vagas > 1 ? "Adicionar fotos" : "Adicionar foto"}
+          <input
+            type="file"
+            accept="image/*"
+            multiple={vagas > 1}
+            onChange={(e) => {
+              const lista = Array.from(e.target.files ?? []);
+              e.target.value = "";
+              if (lista.length) void adicionar(lista);
+            }}
+            className="sr-only"
+          />
+        </label>
       ) : (
         <p className="mt-3 text-xs text-ink-2">
           Limite de {maximo} fotos atingido. Remova uma para enviar outra.
